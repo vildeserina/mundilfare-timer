@@ -65,6 +65,9 @@ enum MustDoStore {
         subsystem: "app.mundilfare", category: "mustdo"
     )
 
+    /// Største fil som leses (1 MB). Alt over regnes som feil og hoppes over.
+    static let maxFileSize = 1_000_000
+
     /// yyyy-MM-dd for filnavnet. `DateFormatter` er trådsikker for formatering
     /// på macOS 10.9+, så én delt instans er trygt.
     static let fileDateFormatter: DateFormatter = {
@@ -102,6 +105,15 @@ enum MustDoStore {
     /// innholdet er korrupt (logges). Kaster aldri, dialoger aldri.
     static func load(root: URL, date: Date) -> MustDoDay? {
         let url = url(root: root, date: date)
+        // Tak på filstørrelsen: en dagsliste er noen hundre byte. En enorm
+        // fil (feil, eller noe som skriver i mappa) skal ikke spise minnet.
+        if let size = (try? FileManager.default.attributesOfItem(atPath: url.path))?[.size] as? Int,
+           size > maxFileSize {
+            logger.error(
+                "Må-gjøre-fila \(url.lastPathComponent, privacy: .public) er for stor (\(size) byte) – hoppes over"
+            )
+            return nil
+        }
         guard let data = try? Data(contentsOf: url) else { return nil }
         do {
             return try JSONDecoder().decode(MustDoDay.self, from: data)

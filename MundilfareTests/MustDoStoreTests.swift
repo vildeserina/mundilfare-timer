@@ -149,6 +149,12 @@ final class MustDoStoreTests: XCTestCase {
         )
     }
 
+    func testOversizedFileIsSkipped() throws {
+        let padding = String(repeating: " ", count: MustDoStore.maxFileSize)
+        try writeRaw("{ \"items\": [ { \"id\": \"a\", \"text\": \"A\" } ] }" + padding)
+        XCTAssertNil(MustDoStore.load(root: root, date: date("2026-07-30")))
+    }
+
     func testUnknownKeysAreIgnored() throws {
         try writeRaw("""
         {

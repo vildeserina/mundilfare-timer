@@ -211,7 +211,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
                 if state == .mini { daySelection.reset() }
             }
 
+        // Test-krokene (filskriving, syntetiske klikk m.m. styrt av
+        // miljøvariabler) finnes bare i utviklingsbygg — aldri i appen
+        // `bundle.sh` pakker som release.
+        #if DEBUG
         setUpQAHooks()
+        #endif
     }
 
     /// Felles handler for «verden endret seg»-signalene: Mac-våkning,

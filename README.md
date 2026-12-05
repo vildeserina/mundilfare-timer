@@ -73,7 +73,7 @@ Under hendelsene kan panelet vise en kort sjekkliste for dagen. Den leses fra é
 MUNDILFARE_USE_MOCK=1 ./dist/Mundilfare.app/Contents/MacOS/Mundilfare
 ```
 
-Flere scenarier: `MUNDILFARE_MOCK_EMPTY=1` (tom dag), `MUNDILFARE_MOCK_NEXT_ONLY=1` (bare kommende), `MUNDILFARE_MOCK_TRANSITION=1` (noe slutter og starter om ~70 s), `MUNDILFARE_MOCK_URGENCY=1` (alle fargefasene samtidig) og `MUNDILFARE_MOCK_REFERENCE=1` (skjermbildet over, med frosset klokke 13:10). Flere test-kroker står dokumentert øverst i `Mundilfare/MundilfareApp.swift`.
+Flere scenarier: `MUNDILFARE_MOCK_EMPTY=1` (tom dag), `MUNDILFARE_MOCK_NEXT_ONLY=1` (bare kommende), `MUNDILFARE_MOCK_TRANSITION=1` (noe slutter og starter om ~70 s), `MUNDILFARE_MOCK_URGENCY=1` (alle fargefasene samtidig) og `MUNDILFARE_MOCK_REFERENCE=1` (skjermbildet over, med frosset klokke 13:10). Test-krokene (skjermbilder, simulerte klikk og lignende) finnes bare i utviklingsbygg (`./scripts/bundle.sh debug`) og står dokumentert i `Mundilfare/MundilfareApp.swift`.
 
 ## Kjente begrensninger
 
