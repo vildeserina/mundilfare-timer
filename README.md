@@ -80,3 +80,7 @@ Flere scenarier: `MUNDILFARE_MOCK_EMPTY=1` (tom dag), `MUNDILFARE_MOCK_NEXT_ONLY
 - Google-kalendere speiles med 1–5 minutters forsinkelse, styrt av kontoinnstillingen i Kalender-appen. Appen ber om synk omtrent hvert minutt, men macOS bestemmer.
 - Kalenderfargene fra EventKit kan avvike litt fra fargene på nett.
 - Designet er tegnet i Inter. Uten Inter installert brukes SF Pro.
+
+## Lisens
+
+MIT. Se [LICENSE](LICENSE).
